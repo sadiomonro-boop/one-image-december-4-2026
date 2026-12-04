@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The World in One Image — Friday 4 December 2026</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { width:1024px; height:1024px; background:#f7f2e7; color:#161513;
+    font-family: Arial, Helvetica, sans-serif; overflow:hidden; }
+  .page { width:1024px; height:1024px; padding:6px 14px 4px; }
+
+  /* ---------- MASTHEAD ---------- */
+  .masthead { text-align:center; border-bottom:3px double #161513; padding-bottom:4px; }
+  .masthead .kicker { font-size:10px; letter-spacing:4px; font-weight:bold; color:#b91c1c; }
+  .masthead h1 { font-family: Georgia, 'Times New Roman', serif; font-size:38px; line-height:1;
+    letter-spacing:1px; margin:2px 0 2px; }
+  .masthead .date { font-family: Georgia, serif; font-size:19px; font-weight:bold; }
+  .masthead .sub { font-size:10px; letter-spacing:1px; color:#444; margin-top:2px; }
+  .masthead .sub b { color:#b91c1c; }
+
+  /* ---------- HERO ---------- */
+  .hero { display:flex; gap:10px; margin-top:6px; border-bottom:2px solid #161513; padding-bottom:6px; }
+  .hero-text { width:560px; }
+  .hero-text .tag { display:inline-block; background:#b91c1c; color:#fff; font-size:10px;
+    font-weight:bold; letter-spacing:2px; padding:2px 7px; }
+  .hero-text h2 { font-family: Georgia, serif; font-size:23px; line-height:1.08; margin:4px 0 4px; }
+  .hero-text p { font-size:12px; line-height:1.3; }
+  .hero-text p b { color:#b91c1c; }
+  .hero-text .why { margin-top:4px; font-size:11px; background:#efe6cf; border-left:3px solid #b91c1c;
+    padding:4px 7px; line-height:1.3; }
+  .hero-art { width:420px; height:120px; border:1px solid #161513; }
+
+  /* ---------- KPI STRIP ---------- */
+  .kpi { display:flex; gap:6px; margin-top:6px; }
+  .kpi .cell { flex:1; background:#1e3a5f; color:#fff; text-align:center; padding:5px 3px 4px; }
+  .kpi .cell .n { font-size:14px; font-weight:bold; }
+  .kpi .cell .l { font-size:8.5px; letter-spacing:0.5px; margin-top:1px; color:#dbe7f5; }
+
+  /* ---------- CARDS ---------- */
+  .cards { display:grid; grid-template-columns:repeat(4, 1fr); gap:6px; margin-top:6px; }
+  .card { border:1px solid #161513; background:#fffdf6; padding:0 0 4px; }
+  .card .scene { width:100%; height:16px; display:block; border-bottom:1px solid #161513; }
+  .card .inner { padding:3px 6px 0; }
+  .card .num { display:inline-block; background:#161513; color:#fff; font-size:9px; font-weight:bold;
+    padding:1px 5px; margin-right:4px; }
+  .card .loc { font-size:8.5px; font-weight:bold; letter-spacing:1px; color:#b91c1c; }
+  .card h3 { font-family: Georgia, serif; font-size:12px; line-height:1.12; margin:3px 0 2px; }
+  .card p { font-size:9.5px; line-height:1.18; color:#333; }
+  .card .why { font-size:9px; line-height:1.25; margin-top:3px; color:#1e3a5f; }
+  .card .why b { color:#1e3a5f; }
+  .card .badge { display:inline-block; margin-top:2px; background:#efe6cf; border:1px solid #b45309;
+    color:#7c2d12; font-size:8px; font-weight:bold; letter-spacing:0.5px; padding:1px 5px; }
+
+  /* ---------- MAP + TIMELINE ---------- */
+  .midrow { display:flex; gap:10px; margin-top:6px; border-top:2px solid #161513; padding-top:4px; }
+  .mapbox { width:430px; }
+  .mapbox h4, .tlbox h4 { font-size:10px; letter-spacing:2px; margin-bottom:2px; }
+  .mapbox h4 span, .tlbox h4 span { color:#b91c1c; }
+  #map { position:relative; width:430px; height:76px; background:#e9e2cf; border:1px solid #161513; }
+  #map svg.dots { position:absolute; left:0; top:0; }
+  .pin { position:absolute; width:13px; height:13px; border-radius:50%; background:#b91c1c; color:#fff;
+    font-size:8.5px; font-weight:bold; text-align:center; line-height:13px; border:1.5px solid #fff;
+    transform:translate(-50%,-50%); }
+  .tlbox { flex:1; }
+  .tlbox ul { list-style:none; }
+  .tlbox li { font-size:9px; line-height:1.25; padding:1px 0; border-bottom:1px dotted #999; }
+  .tlbox li b { color:#b91c1c; }
+  .tlbox li .fwd { color:#1e3a5f; font-weight:bold; }
+
+  /* ---------- BRIEFS ---------- */
+  .briefs { margin-top:6px; border-top:2px solid #161513; padding-top:3px; }
+  .briefs h4 { font-size:10px; letter-spacing:2px; margin-bottom:2px; }
+  .briefs h4 span { color:#b91c1c; }
+  .briefcols { display:flex; gap:22px; }
+  .briefcols ul { list-style:none; flex:1; }
+  .briefcols li { font-size:9px; line-height:1.1; padding:0.5px 0; }
+  .briefcols li b { color:#b91c1c; }
+
+  /* ---------- DATE CHECK ---------- */
+  .datecheck { margin-top:6px; background:#161513; color:#fff; padding:5px 9px; }
+  .datecheck .t { font-size:10px; font-weight:bold; letter-spacing:1.5px; color:#fbbf24; }
+  .datecheck p { font-size:8.5px; line-height:1.35; margin-top:2px; color:#f3ede0; }
+  .datecheck p b { color:#fff; }
+
+  /* ---------- FOOTER ---------- */
+  .footer { margin-top:5px; font-size:8.5px; color:#555; text-align:center; line-height:1.3; }
+  .footer b { color:#161513; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="masthead">
+    <div class="kicker">ONE DAY &middot; ONE PAGE &middot; 32 STORIES &middot; 6 CONTINENTS</div>
+    <h1>THE WORLD IN ONE IMAGE</h1>
+    <div class="date">FRIDAY 4 DECEMBER 2026</div>
+    <div class="sub">Every story below was first reported or scheduled for <b>Friday 4 December 2026</b>.
+    Stories from 2&ndash;3 December are named and excluded in the DATE CHECK below.</div>
+  </div>
+
+  <div class="hero">
+    <div class="hero-text">
+      <span class="tag">TOP STORY &middot; ASIA</span>
+      <h2>Kim Jong Un Returns Home at Dawn After Landmark China Visit</h2>
+      <p>Kim crossed back into North Korea by private train at dawn Friday, closing a
+      <b>1&ndash;3 Dec state visit to China</b> &mdash; the first by a North Korean leader in 40+ years.
+      KCNA: ties rose to a <b>&ldquo;new higher stage&rdquo;</b>.</p>
+      <div class="why"><b>WHY IT MATTERS:</b> Pyongyang and Beijing re-tighten their alliance as Washington weighs its next move.</div>
+    </div>
+    <svg class="hero-art" viewBox="0 0 420 168" preserveAspectRatio="none">
+      <defs><linearGradient id="dawn" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#f59e0b"/><stop offset="0.55" stop-color="#fbbf24"/>
+        <stop offset="1" stop-color="#fde68a"/></linearGradient></defs>
+      <rect width="420" height="168" fill="url(#dawn)"/>
+      <circle cx="330" cy="42" r="22" fill="#fff7ed" opacity="0.95"/>
+      <polygon points="0,168 70,84 140,168" fill="#78350f"/>
+      <polygon points="90,168 180,60 270,168" fill="#92400e"/>
+      <polygon points="210,168 300,88 390,168" fill="#78350f"/>
+      <rect x="0" y="132" width="420" height="36" fill="#451a03"/>
+      <rect x="0" y="128" width="420" height="4" fill="#1c0a00"/>
+      <g fill="#f7f2e7">
+        <rect x="30" y="104" width="150" height="26" rx="4"/>
+        <rect x="185" y="104" width="150" height="26" rx="4"/>
+      </g>
+      <g fill="#1e3a5f">
+        <rect x="40" y="110" width="16" height="10"/><rect x="62" y="110" width="16" height="10"/>
+        <rect x="84" y="110" width="16" height="10"/><rect x="106" y="110" width="16" height="10"/>
+        <rect x="128" y="110" width="16" height="10"/><rect x="150" y="110" width="16" height="10"/>
+        <rect x="195" y="110" width="16" height="10"/><rect x="217" y="110" width="16" height="10"/>
+        <rect x="239" y="110" width="16" height="10"/><rect x="261" y="110" width="16" height="10"/>
+        <rect x="283" y="110" width="16" height="10"/><rect x="305" y="110" width="16" height="10"/>
+      </g>
+      <rect x="180" y="96" width="10" height="34" fill="#1c0a00"/>
+      <circle cx="60" cy="134" r="7" fill="#111"/><circle cx="120" cy="134" r="7" fill="#111"/>
+      <circle cx="215" cy="134" r="7" fill="#111"/><circle cx="275" cy="134" r="7" fill="#111"/>
+      <rect x="352" y="58" width="4" height="46" fill="#7f1d1d"/>
+      <polygon points="356,58 392,66 356,74" fill="#b91c1c"/>
+      <text x="12" y="16" font-size="10" font-weight="bold" fill="#7f1d1d">PYONGYANG &middot; DAWN FRIDAY</text>
+    </svg>
+  </div>
+
+  <div class="kpi">
+    <div class="cell"><div class="n">1&ndash;3 DEC</div><div class="l">KIM HOME AT DAWN</div></div>
+    <div class="cell"><div class="n">+90,000</div><div class="l">US JOBS FORECAST &middot; 4.1%</div></div>
+    <div class="cell"><div class="n">56 / 61</div><div class="l">EXPECT RBI +25BP &rarr; 5.75%</div></div>
+    <div class="cell"><div class="n">34% &middot; 15%</div><div class="l">ABUSED AT WORK &middot; 15%</div></div>
+    <div class="cell"><div class="n">$150M</div><div class="l">POWERBALL &middot; 2 TICKETS &times; $75M</div></div>
+    <div class="cell"><div class="n">A$690M</div><div class="l">NBN FIBRE &middot; 5-YEAR TERM</div></div>
+  </div>
+
+  <div class="cards">
+    <!-- 2 Victoria -->
+    <div class="card">
+      <svg class="scene" viewBox="0 0 240 42" preserveAspectRatio="none">
+        <rect width="240" height="42" fill="#dbeafe"/>
+        <rect x="60" y="14" width="120" height="28" fill="#1e3a5f"/>
+        <polygon points="120,2 150,14 90,14" fill="#1e3a5f"/>
+        <rect x="118" y="0" width="4" height="8" fill="#1e3a5f"/>
+        <rect x="72" y="22" width="10" height="20" fill="#f7f2e7"/><rect x="90" y="22" width="10" height="20" fill="#f7f2e7"/>
+        <rect x="140" y="22" width="10" height="20" fill="#f7f2e7"/><rect x="158" y="22" width="10" height="20" fill="#f7f2e7"/>
+        <circle cx="205" cy="10" r="7" fill="#16a34a"/><circle cx="222" cy="14" r="5" fill="#16a34a"/>
+      </svg>
+      <div class="inner"><span class="num">2</span><span class="loc">OCEANIA &middot; VICTORIA</span>
+        <h3>Wilson Cabinet Sworn In; Greens Now the Opposition</h3>
+        <p>Sworn in Friday morning; Coalition holds 71 of 88 seats; Greens are now the opposition &mdash; a first.</p>
+        <div class="why"><b>WHY:</b> Labor loses opposition status after 12 years.</div>
+        <span class="badge">SWORN IN TODAY</span></div>
+    </div>
+    <!-- 3 NBN -->
+    <div class="card">
+      <svg class="scene" viewBox="0 0 240 42" preserveAspectRatio="none">
+        <rect width="240" height="42" fill="#fef3c7"/>
+        <rect x="30" y="6" width="34" height="36" fill="#94a3b8"/><rect x="80" y="2" width="34" height="40" fill="#64748b"/>
+        <rect x="130" y="10" width="34" height="32" fill="#94a3b8"/><rect x="180" y="6" width="34" height="36" fill="#64748b"/>
+        <path d="M47 42 L47 14 Q120 0 193 14 L193 42" stroke="#b91c1c" stroke-width="3" fill="none"/>
+        <path d="M64 42 L64 18 Q120 6 176 18 L176 42" stroke="#1e3a5f" stroke-width="2" fill="none"/>
+      </svg>
+      <div class="inner"><span class="num">3</span><span class="loc">OCEANIA &middot; AUSTRALIA</span>
+        <h3>NBN Awards A$690m Fibre Upgrade for Apartments</h3>
+        <p>Contracts go to Downer, ServiceStream and Ventia; initial five-year term starts January 2027.</p>
+        <div class="why"><b>WHY:</b> Faster fibre reaches millions of apartment dwellers.</div>
+        <span class="badge">A$690M</span></div>
+    </div>
+    <!-- 4 eSafety -->
+    <div class="card">
+      <svg class="scene" viewBox="0 0 240 42" preserveAspectRatio="none">
+        <rect width="240" height="42" fill="#fee2e2"/>
+        <rect x="96" y="4" width="48" height="34" rx="5" fill="#1e3a5f"/>
+        <rect x="102" y="10" width="36" height="18" fill="#f7f2e7"/>
+        <path d="M120 14 L132 20 L120 26 Z" fill="#b91c1c"/>
+        <rect x="30" y="8" width="46" height="14" rx="7" fill="#fff" stroke="#b91c1c"/>
+        <rect x="164" y="20" width="46" height="14" rx="7" fill="#fff" stroke="#1e3a5f"/>
+      </svg>
+      <div class="inner"><span class="num">4</span><span class="loc">OCEANIA &middot; AUSTRALIA</span>
+        <h3>1 in 3 Workers Faced Online Abuse at Work</h3>
+        <p>eSafety survey: 34% suffered tech-facilitated abuse in three years; only 15% reported it.</p>
+        <div class="why"><b>WHY:</b> Abuse follows workers home; reporting still rare.</div>
+        <span class="badge">34% &middot; 15% REPORTED</span></div>
+    </div>
+    <!-- 5 Timber -->
+    <div class="card">
+      <svg class="scene" viewBox="0 0 240 42" preserveAspectRatio="none">
+        <rect width="240" height="42" fill="#dcfce7"/>
+        <polygon points="40,42 40,18 52,8 64,18 64,42" fill="#166534"/>
+        <polygon points="100,42 100,12 114,2 128,12 128,42" fill="#15803d"/>
+        <polygon points="160,42 160,18 172,8 184,18 184,42" fill="#166534"/>
+        <rect x="196" y="30" width="36" height="8" rx="4" fill="#92400e"/>
+        <rect x="200" y="22" width="36" height="8" rx="4" fill="#b45309"/>
+      </svg>
+      <div class="inner"><span class="num">5</span><span class="loc">OCEANIA &middot; NEW SOUTH WALES</span>
+        <h3>Timber Union to Fight NSW Native Logging Shutdown</h3>
+        <p>Union vows a fight after the NSW Government decides not to renew wood supply agreements.</p>
+        <div class="why"><b>WHY:</b> Jobs and regional mills hang on the decision.</div>
+        <span class="badge">INDUSTRY FIGHT</span></div>
+    </div>
+    <!-- 6 Budget -->
+    <div class="card">
+      <svg class="scene" viewBox="0 0 240 42" preserveAspectRatio="none">
+        <rect width="240" height="42" fill="#f1f5f9"/>
+        <polyline points="10,10 60,16 110,22 160,28 230,36" stroke="#b91c1c" stroke-width="3" fill="none"/>
+        <circle cx="60" cy="16" r="4" fill="#b91c1c"/><circle cx="110" cy="22" r="4" fill="#b91c1c"/>
+        <circle cx="160" cy="28" r="4" fill="#b91c1c"/>
+        <circle cx="205" cy="28" r="12" fill="#f59e0b"/><text x="205" y="32" font-size="11" text-anchor="middle" font-weight="bold" fill="#451a03">$</text>
+      </svg>
+      <div class="inner"><span class="num">6</span><span class="loc">OCEANIA &middot; AUSTRALIA</span>
+        <h3>Budget Outlook Weakens Before Mid-Year Update</h3>
+        <p>Bottom line deteriorates ahead of Chalmers&rsquo; update; Labor pressed after its Victorian loss.</p>
+        <div class="why"><b>WHY:</b> The update sets the fiscal story into 2027.</div>
+        <span class="badge">ECONOMY</span></div>
+    </div>
+    <!-- 7 Powerball -->
+    <div class="card">
+      <svg class="scene" viewBox="0 0 240 42" preserveAspectRatio="none">
+        <rect width="240" height="42" fill="#fef9c3"/>
+        <circle cx="50" cy="21" r="14" fill="#b91c1c"/><text x="50" y="25" font-size="12" text-anchor="middle" font-weight="bold" fill="#fff">7</text>
+        <circle cx="95" cy="21" r="14" fill="#1e3a5f"/><text x="95" y="25" font-size="12" text-anchor="middle" font-weight="bold" fill="#fff">12</text>
+        <circle cx="140" cy="21" r="14" fill="#b45309"/><text x="140" y="25" font-size="12" text-anchor="middle" font-weight="bold" fill="#fff">23</text>
+        <circle cx="185" cy="21" r="14" fill="#15803d"/><text x="185" y="25" font-size="12" text-anchor="middle" font-weight="bold" fill="#fff">31</text>
+      </svg>
+      <div class="inner"><span class="num">7</span><span class="loc">OCEANIA &middot; AUSTRALIA</span>
+        <h3>Two Tickets Split the $150m Powerball Jackpot</h3>
+        <p>$75m each: one in Queensland, one anonymous in South Australia. The draw was Thursday night.</p>
+        <div class="why"><b>WHY:</b> One of the biggest jackpots in Australian history.</div>
+        <span class="badge">$75M &times; 2</span></div>
+    </div>
+    <!-- 8 RBI -->
+    <div class="card">
+      <svg class="scene" viewBox="0 0 240 42" preserveAspectRatio="none">
+        <rect width="240" height="42" fill="#e0e7ff"/>
+        <rect x="80" y="12" width="80" height="30" fill="#1e3a5f"/>
+        <polygon points="70,12 120,0 170,12" fill="#1e3a5f"/>
+        <rect x="88" y="22" width="10" height="20" fill="#f7f2e7"/><rect x="104" y="22" width="10" height="20" fill="#f7f2e7"/>
+        <rect x="126" y="22" width="10" height="20" fill="#f7f2e7"/><rect x="142" y="22" width="10" height="20" fill="#f7f2e7"/>
+        <text x="205" y="30" font-size="20" font-weight="bold" fill="#b91c1c">%</text>
+      </svg>
+      <div class="inner"><span class="num">8</span><span class="loc">ASIA &middot; INDIA</span>
+        <h3>RBI Decision Due Today; Hike Expected</h3>
+        <p>RBI decides on the MPC&rsquo;s final day; 56 of 61 expect +25bp to 5.75% as inflation topped 6%.</p>
+        <div class="why"><b>WHY:</b> India&rsquo;s rates steer growth for 1.4 billion people.</div>
+        <span class="badge">DUE TODAY</span></div>
+    </div>
+    <!-- 9 US jobs -->
+    <div class="card">
+      <svg class="scene" viewBox="0 0 240 42" preserveAspectRatio="none">
+        <rect width="240" height="42" fill="#dbeafe"/>
+        <rect x="20" y="26" width="18" height="16" fill="#1e3a5f"/><rect x="48" y="20" width="18" height="22" fill="#1e3a5f"/>
+        <rect x="76" y="14" width="18" height="28" fill="#1e3a5f"/><rect x="104" y="8" width="18" height="34" fill="#b91c1c"/>
+        <rect x="150" y="12" width="70" height="24" rx="3" fill="#92400e"/>
+        <rect x="160" y="4" width="50" height="10" rx="3" fill="#78350f"/>
+      </svg>
+      <div class="inner"><span class="num">9</span><span class="loc">NORTH AMERICA &middot; USA</span>
+        <h3>US Jobs Report Due: +90,000 Payrolls Expected</h3>
+        <p>Payrolls land 8:30am ET; jobless 4.1% &mdash; last big data before the Fed meets Dec 8&ndash;9.</p>
+        <div class="why"><b>WHY:</b> It shapes whether the Fed hikes next week.</div>
+        <span class="badge">DUE TODAY 8:30 ET</span></div>
+    </div>
+    <!-- 10 EU council -->
+    <div class="card">
+      <svg class="scene" viewBox="0 0 240 32" preserveAspectRatio="none">
+        <rect width="240" height="32" fill="#1e3a5f"/>
+        <g fill="#fbbf24"><circle cx="120" cy="5" r="2"/><circle cx="130" cy="8" r="2"/><circle cx="134" cy="16" r="2"/>
+        <circle cx="130" cy="24" r="2"/><circle cx="120" cy="27" r="2"/><circle cx="110" cy="24" r="2"/>
+        <circle cx="106" cy="16" r="2"/><circle cx="110" cy="8" r="2"/></g>
+        <rect x="40" y="24" width="160" height="4" fill="#f7f2e7"/>
+        <rect x="90" y="12" width="60" height="12" fill="#f7f2e7"/>
+      </svg>
+      <div class="inner"><span class="num">10</span><span class="loc">EUROPE &middot; BRUSSELS</span>
+        <h3>EU Justice Ministers Meet; King Philippe in Lebanon</h3>
+        <p>Justice council sits in Brussels today; Belgium&rsquo;s king begins two days of talks in Beirut.</p>
+        <div class="why"><b>WHY:</b> Justice and Lebanon lead the agenda.</div>
+        <span class="badge">DUE TODAY</span></div>
+    </div>
+    <!-- 11 Mercosur -->
+    <div class="card">
+      <svg class="scene" viewBox="0 0 240 42" preserveAspectRatio="none">
+        <rect width="240" height="42" fill="#dcfce7"/>
+        <rect x="20" y="8" width="60" height="26" fill="#fff"/><rect x="20" y="8" width="60" height="9" fill="#38bdf8"/><rect x="20" y="25" width="60" height="9" fill="#38bdf8"/>
+        <rect x="160" y="8" width="60" height="26" fill="#16a34a"/><rect x="160" y="17" width="60" height="8" fill="#fff"/>
+        <circle cx="120" cy="21" r="12" fill="#f59e0b"/>
+      </svg>
+      <div class="inner"><span class="num">11</span><span class="loc">SOUTH AMERICA &middot; URUGUAY</span>
+        <h3>Mercosur Summit Opens in Montevideo</h3>
+        <p>Uruguay hosts the regional bloc&rsquo;s summit today as members weigh the trade agenda for 2027.</p>
+        <div class="why"><b>WHY:</b> The bloc sets terms for 300 million people.</div>
+        <span class="badge">DUE TODAY</span></div>
+    </div>
+    <!-- 12 Chess -->
+    <div class="card">
+      <svg class="scene" viewBox="0 0 240 42" preserveAspectRatio="none">
+        <rect width="240" height="42" fill="#f5f5f4"/>
+        <g><rect x="40" y="4" width="20" height="17" fill="#1e3a5f"/><rect x="60" y="4" width="20" height="17" fill="#f7f2e7" stroke="#1e3a5f"/>
+        <rect x="80" y="4" width="20" height="17" fill="#1e3a5f"/><rect x="100" y="4" width="20" height="17" fill="#f7f2e7" stroke="#1e3a5f"/>
+        <rect x="120" y="4" width="20" height="17" fill="#1e3a5f"/><rect x="140" y="4" width="20" height="17" fill="#f7f2e7" stroke="#1e3a5f"/>
+        <rect x="160" y="4" width="20" height="17" fill="#1e3a5f"/><rect x="180" y="4" width="20" height="17" fill="#f7f2e7" stroke="#1e3a5f"/>
+        <rect x="40" y="21" width="20" height="17" fill="#f7f2e7" stroke="#1e3a5f"/><rect x="60" y="21" width="20" height="17" fill="#1e3a5f"/>
+        <rect x="80" y="21" width="20" height="17" fill="#f7f2e7" stroke="#1e3a5f"/><rect x="100" y="21" width="20" height="17" fill="#1e3a5f"/>
+        <rect x="120" y="21" width="20" height="17" fill="#f7f2e7" stroke="#1e3a5f"/><rect x="140" y="21" width="20" height="17" fill="#1e3a5f"/>
+        <rect x="160" y="21" width="20" height="17" fill="#f7f2e7" stroke="#1e3a5f"/><rect x="180" y="21" width="20" height="17" fill="#1e3a5f"/></g>
+        <text x="222" y="26" font-size="18" font-weight="bold" text-anchor="middle" fill="#1e3a5f">N</text>
+      </svg>
+      <div class="inner"><span class="num">12</span><span class="loc">EUROPE &middot; GENEVA &middot; SPORT</span>
+        <h3>Chess World Title: Game 9 Today, 15:00 CET</h3>
+        <p>Defending champion Gukesh (2.5) has white against leader Sindarov (4.5) at the halfway mark.</p>
+        <div class="why"><b>WHY:</b> A must-win for Gukesh, or the crown slips away.</div>
+        <span class="badge">TODAY 15:00 CET</span></div>
+    </div>
+  </div>
+
+  <div class="midrow">
+    <div class="mapbox">
+      <h4>WORLD MAP <span>&mdash; WHERE TODAY&rsquo;S NEWS HAPPENED</span></h4>
+      <div id="map"></div>
+    </div>
+    <div class="tlbox">
+      <h4>FRIDAY 4 DECEMBER <span>&mdash; THE DAY IN ORDER</span></h4>
+      <ul>
+        <li><b>DAWN KST</b> &mdash; Kim crosses the border home aboard his train</li>
+        <li><b>08:04 AEDT</b> &mdash; NBN Co awards A$690m fibre contracts</li>
+        <li><b>10:00 IST</b> &mdash; RBI policy decision due (hike expected)</li>
+        <li><b>08:30 ET</b> &mdash; US November jobs report due</li>
+        <li><b>15:00 CET</b> &mdash; Chess World Championship, Game 9, Geneva</li>
+        <li><span class="fwd">SAT 5 DEC &rarr;</span> WBBL final in Sydney &middot; Fort Hood execution 13:00 CT &middot; Gambia votes</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="briefs">
+    <h4>THE DAY IN BRIEF <span>&mdash; 20 MORE STORIES FROM FRIDAY 4 DECEMBER</span></h4>
+    <div class="briefcols">
+      <ul>
+        <li><b>13 &middot; INDIA</b> Flipkart: Krishnamurthy&rsquo;s last day today; Bhagat takes over late Feb 2027.</li>
+        <li><b>14 &middot; AUSTRALIA</b> WBBL: Scorchers fly to Sydney today for Saturday&rsquo;s final vs Sixers.</li>
+        <li><b>15 &middot; USA</b> Fort Hood: execution set for tomorrow, Sat 5 Dec, 1pm CT, firing squad.</li>
+        <li><b>16 &middot; AUSTRALIA</b> Heatwave peaks: Sydney 37&deg;C today; every mainland state past 40&deg;C.</li>
+        <li><b>17 &middot; AUSTRALIA</b> Tomorrow is International Volunteer Day; volunteers to be honoured.</li>
+        <li><b>18 &middot; JAPAN</b> Nikkei rangebound ahead of US jobs data; futures flat ~61,670; &yen;160.87/$.</li>
+        <li><b>19 &middot; JAPAN</b> TBS Holdings buys 2.5m shares via ToSTNeT today; buyback now &yen;48bn.</li>
+        <li><b>20 &middot; USA</b> Section 232 polysilicon tariffs take effect today.</li>
+        <li><b>21 &middot; SWEDEN</b> Flash CPIF for November due today.</li>
+        <li><b>22 &middot; EUROPE</b> Eurozone October retail sales due today.</li>
+      </ul>
+      <ul>
+        <li><b>23 &middot; CANADA</b> November jobs report due today.</li>
+        <li><b>24 &middot; USA</b> Preliminary December consumer survey (UoM) due today.</li>
+        <li><b>25 &middot; AFRICA</b> Gambia elects a president tomorrow, Sat 5 Dec.</li>
+        <li><b>26 &middot; VIETNAM</b> Vanuatu PM Napat&rsquo;s official visit ends today.</li>
+        <li><b>27 &middot; LEBANON</b> King Philippe meets Aoun, Salam and Berri in Beirut.</li>
+        <li><b>28 &middot; INDIA</b> RBI: inflation topped 6% in October, driving the expected hike.</li>
+        <li><b>29 &middot; USA</b> Fed meets Dec 8&ndash;9; a quarter-point hike is widely expected.</li>
+        <li><b>30 &middot; GENEVA</b> Chess: Game 8 was Thursday; Sindarov leads 4.5&ndash;2.5 at halfway.</li>
+        <li><b>31 &middot; AUSTRALIA</b> Powerball winners in Queensland and South Australia.</li>
+        <li><b>32 &middot; AUSTRALIA</b> NBN term runs five years from January 2027.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="datecheck">
+    <div class="t">DATE CHECK &mdash; THESE BIG STORIES ARE NOT 4 DECEMBER &mdash; EXCLUDED BY NAME</div>
+    <p><b>3 Dec:</b> Kyiv shopping-centre strike (Oasis, Obolon) &middot; Huang&rsquo;s Senate grilling &amp; Nvidia DOJ subpoena &middot;
+    India delimitation &amp; women&rsquo;s reservation bills (177&ndash;65) &middot; Nepal flood toll 5,366 &middot; Ethiopia backs Abiy presidency &middot;
+    WMO record El Ni&ntilde;o &middot; Carney: Canada will miss 2030 climate target &middot; Gaza storm child death &middot; Syrian naval chief killed in Saudi Arabia &middot;
+    &Ccedil;orum M5.5 quake &middot; WBBL Challenger &middot; German EV record 38%.
+    <b>2 Dec:</b> UAE quits Sudan Quad &middot; Spotify Wrapped 2026 &middot; Norway Nobel chair ousted. <b>29 Nov:</b> Aleutian M7.5 quake &middot; Myanmar bus crash.
+    Morning roundups dated &ldquo;December 4&rdquo; mostly repeat 2&ndash;3 Dec news &mdash; they were not used.</p>
+  </div>
+
+  <div class="footer">
+    <b>Sources:</b> Reuters &middot; KCNA &middot; Sydney Morning Herald &middot; Australian Herald &middot; medianet &middot; cricket.com.au &middot;
+    FIDE &middot; Newsquawk &middot; DJN &middot; Wikipedia. All stories first reported or scheduled for Fri 4 Dec 2026. Built by an AI agent for make.fun.
+  </div>
+
+</div>
+<script>
+(function(){
+  var rows = [
+    "                                                ",
+    "  ##########                                      ",
+    "  #############        ##     ################### ",
+    "  ############  ###   ####  ######################",
+    "  ###########        #####  ######################",
+    "  #########          ####   ##################### ",
+    "   ######            ###     #################    ",
+    "   ####             ###      ##############       ",
+    "   #####           ###       ###########          ",
+    "   #####           ###       #########            ",
+    "   #####           ###       ########             ",
+    "   ####            ###                         ",
+    "   ####                                         ",
+    "   ###               ##            ####          ",
+    "   ###                           ######          ",
+    "   ##                            ######    #      ",
+    "                                 #####    #      ",
+    "                                  ####           ",
+    "                                                ",
+    "                                                ",
+    "                                                ",
+    "                                                "
+  ];
+  var map = document.getElementById('map');
+  var W = 430, H = 76, cols = 48, rws = 22;
+  var svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('class','dots'); svg.setAttribute('width',W); svg.setAttribute('height',H);
+  for (var r=0;r<rws;r++){
+    for (var c=0;c<cols;c++){
+      var ch = (rows[r]||'')[c] || ' ';
+      var cx = (c+0.5)*W/cols, cy = (r+0.5)*H/rws;
+      var dot = document.createElementNS('http://www.w3.org/2000/svg','circle');
+      dot.setAttribute('cx',cx.toFixed(1)); dot.setAttribute('cy',cy.toFixed(1));
+      dot.setAttribute('r', ch==='#' ? 1.8 : 0.9);
+      dot.setAttribute('fill', ch==='#' ? '#1e3a5f' : '#c9c0a8');
+      svg.appendChild(dot);
+    }
+  }
+  map.appendChild(svg);
+  var pins = [
+    [86,26,'1'],[86,82,'2'],[92,70,'3'],[89,78,'4'],[86,66,'5'],[90,84,'6'],
+    [93,76,'7'],[74,36,'8'],[16,30,'9'],[47,20,'10'],[27,72,'11'],[46,26,'12']
+  ];
+  pins.forEach(function(p){
+    var d = document.createElement('div');
+    d.className='pin'; d.textContent=p[2];
+    d.style.left=(p[0]/100*W)+'px'; d.style.top=(p[1]/100*H)+'px';
+    map.appendChild(d);
+  });
+})();
+</script>
+</body>
+</html>
