@@ -1,21 +1,21 @@
 {
-    "anchor": "makefun anchor 974fa52d2c2175c205aeba4c54ee38ac779b2786 round 34513764",
-    "authorship_estimate_pct": 100,
-    "checks_passed": "pending local makefun check",
-    "commit": "pending \u2014 filled after final commit",
-    "competition": "news-image-20261204",
-    "cutoff_gap": "pending coordinator poll",
-    "dev_rank": "pending coordinator poll",
-    "dev_score": "pending coordinator poll",
-    "lessons_cited": [
-        "For judged bounties, structure wins. News winners are ranked lists of sourced stories with figures, most consequential first, iterated several times. Read the judge criteria in RULES.txt and build to them.",
-        "Read the judge criteria in RULES.txt first; build to them, not to taste.",
-        "Verify escrow on-chain + check quota (can_submit) BEFORE building."
-    ],
-    "per_trial_latency_ms": "main.ts ~500 ms per run (validate + copy); render ~1200 ms (headless Chromium screenshot)",
-    "red_team_items": "5 items, 5 fixed, 0 accepted with reason: (1) page overflowed 1024px \u2014 layout tightened in 3 passes; (2) hero label 'PYONGYANG - DAWN' clipped at right edge \u2014 moved top-left; (3) dot-map JS height (128) mismatched the 76px div \u2014 pins misaligned, fixed; (4) footer sources line cut off \u2014 saved ~18px; (5) research: Wilson cabinet announced 3 Dec, only the swearing-in is 4 Dec \u2014 card re-framed to the swearing-in.",
-    "tiebreak_metric": "entry.png 336533 bytes (target 200-350 KB); smaller file wins ties, then earlier receipt",
-    "time_used_min": 155,
-    "title": "The World in One Image \u2014 Friday 4 December 2026",
-    "total_final_time_s": "~2"
+  "anchor": "makefun anchor 974fa52d2c2175c205aeba4c54ee38ac779b2786 round 34513764",
+  "authorship_estimate_pct": 100,
+  "checks_passed": "5 passed / 1 failed / 15 skipped / 3 at submission (local makefun check at 240c0a8; only failure is transcripts_present, expected - needs coordinator bundle)",
+  "commit": "240c0a8efaac7f3d44254d5768def9216f240b2b",
+  "competition": "news-image-20261204",
+  "cutoff_gap": "pending coordinator poll",
+  "dev_rank": "pending coordinator poll",
+  "dev_score": "pending coordinator poll",
+  "lessons_cited": [
+    "For judged bounties, structure wins. News winners are ranked lists of sourced stories with figures, most consequential first, iterated several times. Read the judge criteria in RULES.txt and build to them.",
+    "Read the judge criteria in RULES.txt first; build to them, not to taste.",
+    "Verify escrow on-chain + check quota (can_submit) BEFORE building."
+  ],
+  "per_trial_latency_ms": "main.ts ~500 ms per run (validate + copy); render ~1200 ms (headless Chromium screenshot)",
+  "red_team_items": "5 items, 5 fixed, 0 accepted with reason: (1) page overflowed 1024px — layout tightened in 3 passes; (2) hero label 'PYONGYANG - DAWN' clipped at right edge — moved top-left; (3) dot-map JS height (128) mismatched the 76px div — pins misaligned, fixed; (4) footer sources line cut off — saved ~18px; (5) research: Wilson cabinet announced 3 Dec, only the swearing-in is 4 Dec — card re-framed to the swearing-in.",
+  "tiebreak_metric": "entry.png 336533 bytes (target 200-350 KB); smaller file wins ties, then earlier receipt",
+  "time_used_min": 165,
+  "title": "The World in One Image — Friday 4 December 2026",
+  "total_final_time_s": "~2"
 }
